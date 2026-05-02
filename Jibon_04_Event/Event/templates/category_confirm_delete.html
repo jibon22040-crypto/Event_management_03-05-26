@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Delete Category
+{% endblock %}
+
+{% block content %}
+  <h2>Delete Category</h2>
+  <p>Are you sure you want to delete category "{{ category.category_name }}"?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+  </form>
+  <a href="{% url 'categories' %}">Cancel</a>
+{% endblock %}
